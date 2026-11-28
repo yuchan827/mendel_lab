@@ -1,0 +1,463 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f6fb;
+    color: #1e293b;
+}
+
+header {
+    background-color: #101827;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.experiment {
+    background-color: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.experiment h2 {
+    margin-bottom: 12px;
+}
+
+.experiment p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.parent-inputs {
+    display: flex;
+    gap: 20px;
+}
+
+.input-group {
+    flex: 1;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+}
+
+@media (max-width: 500px) {
+    .parent-inputs {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+.results {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.results h2 {
+    margin-bottom: 15px;
+}
+
+.result-grid {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.result-grid div {
+    flex: 1;
+    background-color: #eff6ff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result-grid h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.result-grid p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1e293b;
+    margin: 0;
+}
+.result-graph {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+.phenotype,
+.analysis {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #eff6ff;
+    border-radius: 10px;
+}
+
+.phenotype h2,
+.analysis h2 {
+    margin-bottom: 15px;
+    color: #1d4ed8;
+}
+
+.phenotype-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.result-card {
+    flex: 1;
+    background-color: white;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.result-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.result-card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2563eb;
+    margin: 0;
+}
+
+.analysis {
+    border-left: 5px solid #2563eb;
+}
+
+.analysis-detail {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media (max-width: 500px) {
+    .phenotype-grid {
+        flex-direction: column;
+    }
+}
+.guide {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.guide h2 {
+    color: #1d4ed8;
+    margin-bottom: 15px;
+}
+
+.guide h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #334155;
+}
+
+.guide p,
+.guide li {
+    color: #475569;
+    line-height: 1.8;
+}
+
+.guide ol,
+.guide ul {
+    padding-left: 22px;
+}
+.result-summary {
+    margin: 20px 0 30px;
+    padding: 15px 20px;
+    background-color: #eff6ff;
+    border-radius: 10px;
+}
+
+.parent-info {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.parent-info span {
+    float: right;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.genotype-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 20px 0 35px;
+}
+
+.genotype-card {
+    padding: 22px 18px;
+    border-radius: 14px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.genotype-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.genotype-label {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 7px 13px;
+    border-radius: 8px;
+}
+
+.aa-card .genotype-label {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.Aa-card .genotype-label {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.aa2-card .genotype-label {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.genotype-name {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.ratio-value {
+    font-size: 34px;
+    font-weight: bold;
+    color: #1e293b;
+    margin: 15px 0 20px;
+}
+
+.ratio-value span {
+    font-size: 19px;
+    margin-left: 3px;
+}
+
+.ratio-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid #f1f5f9;
+    font-size: 13px;
+}
+
+.ratio-info span {
+    color: #64748b;
+}
+
+.ratio-info strong {
+    color: #334155;
+}
+
+@media (max-width: 650px) {
+    .genotype-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* 결과 영역 전체 */
+.results {
+    margin-top: 45px;
+    padding-top: 35px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.results > h2 {
+    font-size: 24px;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+/* 부모 유전자 정보 */
+.result-summary {
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    border: 1px solid #dbeafe;
+    padding: 20px 22px;
+    border-radius: 14px;
+    margin: 25px 0;
+}
+
+.parent-info {
+    margin: 0;
+    font-size: 19px;
+}
+
+/* 유전자형 결과 카드 */
+.genotype-results > h2 {
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.genotype-grid {
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.genotype-card {
+    border-radius: 16px;
+    padding: 22px 16px;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.05);
+}
+
+.ratio-value {
+    font-size: 38px;
+    letter-spacing: -1px;
+}
+
+/* 그래프 영역 */
+.results > h2:not(:first-child) {
+    margin-top: 35px;
+}
+
+.result-graph {
+    display: block;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-top: 15px;
+}
+
+/* 비율 차이 분석 */
+.analysis {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #2563eb;
+    border-radius: 12px;
+}
+
+.analysis h2 {
+    font-size: 19px;
+}
+
+.analysis p {
+    line-height: 1.7;
+}
+
+/* 표현형 비율 */
+.phenotype {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.phenotype h2 {
+    font-size: 19px;
+}
+
+.result-card {
+    border-radius: 12px;
+    padding: 25px 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* 소개 영역 */
+.guide {
+    margin-top: 35px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 650px) {
+    main {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .experiment {
+        padding: 22px;
+    }
+
+    .genotype-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .parent-info span {
+        float: none;
+        display: block;
+        margin-top: 8px;
+    }
+}

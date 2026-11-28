@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENDEL LAB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>MENDEL LAB</h1>
+        <p>멘델의 유전법칙 시뮬레이터</p>
+    </header>
+
+    <main>
+        <section class="experiment">
+            <h2>유전 실험 시작하기</h2>
+            <p>부모의 유전자형을 선택하고 자손의 유전 결과를 확인하세요.</p>
+
+            
+<form method="POST">
+    <div class="parent-inputs">
+        <div class="input-group">
+            <label for="parent1">첫 번째 부모</label>
+            <select id="parent1" name="parent1">
+                <option value="AA">AA</option>
+                <option value="Aa">Aa</option>
+                <option value="aa">aa</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="parent2">두 번째 부모</label>
+            <select id="parent2" name="parent2">
+                <option value="AA">AA</option>
+                <option value="Aa" selected>Aa</option>
+                <option value="aa">aa</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label for="offspring_num">생성할 자손 수</label>
+        <select id="offspring_num" name="offspring_num">
+            <option value="10">10명</option>
+            <option value="100">100명</option>
+            <option value="1000" selected>1000명</option>
+        </select>
+    </div>
+
+    <button type="submit">유전 실험 실행</button>
+</form>
+<div class="guide">
+    <h2>MENDEL LAB 소개</h2>
+    <p>
+        MENDEL LAB은 멘델의 유전법칙을 바탕으로 부모의 유전자형에 따른
+        자손의 유전자형 비율을 시뮬레이션하는 프로그램입니다.
+    </p>
+
+    <h3>이용 방법</h3>
+    <ol>
+        <li>첫 번째 부모와 두 번째 부모의 유전자형을 선택합니다.</li>
+        <li>시뮬레이션할 자손의 수를 선택합니다.</li>
+        <li>실험 시작 버튼을 눌러 결과를 확인합니다.</li>
+        <li>실제 유전 비율과 이론적 유전 비율을 비교합니다.</li>
+    </ol>
+
+    <h3>유전자형 안내</h3>
+    <ul>
+        <li><strong>AA</strong> : 우성 동형접합</li>
+        <li><strong>Aa</strong> : 우성 이형접합</li>
+        <li><strong>aa</strong> : 열성 동형접합</li>
+    </ul>
+</div>
+
+{% if result %}
+<section class="results">
+    <h2>시뮬레이션 결과</h2>
+
+    <div class="result-summary">
+        <p class="parent-info">
+            {{ result.parent1 }} × {{ result.parent2 }}
+            <span>자손 {{ result.offspring_num }}명</span>
+        </p>
+    </div>
+
+    <h2>유전자형별 시뮬레이션 결과</h2>
+
+    <div class="genotype-grid">
+
+        <div class="genotype-card aa-card">
+            <span class="genotype-label">AA</span>
+            <p class="genotype-name">우성 동형접합</p>
+
+            <div class="ratio-value">
+                {{ result.AA }}<span>%</span>
+            </div>
+
+            <div class="ratio-info">
+                <span>실제 비율</span>
+                <strong>{{ result.AA }}%</strong>
+            </div>
+
+            <div class="ratio-info">
+                <span>이론적 비율</span>
+                <strong>{{ result.theoretical_AA }}%</strong>
+            </div>
+        </div>
+
+        <div class="genotype-card Aa-card">
+            <span class="genotype-label">Aa</span>
+            <p class="genotype-name">우성 이형접합</p>
+
+            <div class="ratio-value">
+                {{ result.Aa }}<span>%</span>
+            </div>
+
+            <div class="ratio-info">
+                <span>실제 비율</span>
+                <strong>{{ result.Aa }}%</strong>
+            </div>
+
+            <div class="ratio-info">
+                <span>이론적 비율</span>
+                <strong>{{ result.theoretical_Aa }}%</strong>
+            </div>
+        </div>
+
+        <div class="genotype-card aa2-card">
+            <span class="genotype-label">aa</span>
+            <p class="genotype-name">열성 동형접합</p>
+
+            <div class="ratio-value">
+                {{ result.aa }}<span>%</span>
+            </div>
+
+            <div class="ratio-info">
+                <span>실제 비율</span>
+                <strong>{{ result.aa }}%</strong>
+            </div>
+
+            <div class="ratio-info">
+                <span>이론적 비율</span>
+                <strong>{{ result.theoretical_aa }}%</strong>
+            </div>
+        </div>
+
+    </div>
+    <h2>유전 비율 비교 그래프</h2>
+
+<img
+    src="{{ url_for('static', filename='genetic_results.png') }}"
+    alt="유전 시뮬레이션 결과 그래프"
+    class="result-graph"
+>
+</section>
+<div class="analysis">
+    <h2>비율 차이 분석</h2>
+    <p>AA 차이: {{ result.diff_AA }}%p</p>
+    <p>Aa 차이: {{ result.diff_Aa }}%p</p>
+    <p>aa 차이: {{ result.diff_aa }}%p</p>
+</div>
+<div class="phenotype">
+    <h2>표현형 비율</h2>
+
+    <div class="phenotype-grid">
+        <div class="result-card">
+            <h3>우성 형질</h3>
+            <p>{{ result.dominant_ratio }}%</p>
+        </div>
+
+        <div class="result-card">
+            <h3>열성 형질</h3>
+            <p>{{ result.recessive_ratio }}%</p>
+        </div>
+    </div>
+</div>
+
+<div class="analysis">
+    <h2>시뮬레이션 분석</h2>
+    <p>{{ result.analysis }}</p>
+    <p class="analysis-detail">
+        실제 비율과 이론적 비율의 차이는 무작위 유전자 전달 과정에서 발생할 수 있습니다.
+    </p>
+</div>
+
+{% endif %}
+
+
+        </section>
+    </main>
+
+    <footer>
+        <p>MENDEL LAB | Genetics Simulator</p>
+    </footer>
+
+</body>
+</html>
